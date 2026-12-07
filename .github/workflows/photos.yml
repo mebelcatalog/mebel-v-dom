@@ -1,0 +1,27 @@
+name: Import photos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/photos.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mebelcatalog/mebel-alihan
+          ref: fe2b095087d978c42c4b16fa82183a76bf98a5d6
+          path: .source
+          sparse-checkout: photos
+      - run: |
+          cp -R .source/photos ./photos
+          rm -rf .source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos
+          git commit -m "Import catalog photos"
+          git push
