@@ -221,7 +221,7 @@
     return lines.join("\n");
   }
   function waHref(text) { return "https://wa.me/" + SITE.whatsapp + (text ? "?text=" + encodeURIComponent(text) : ""); }
-  var MAX_HREF = ((SITE.socials || []).find(function(s){return s.title === "Авито";}) || {}).url || "https://www.avito.ru/user/0e1d7c523f57dcda6ff7b0fd981bf61f/profile";
+  var MAX_HREF = ((SITE.socials || []).find(function(s){return s.title === "Авито";}) || {}).url || "https://www.avito.ru/user/0e1d7c523f57dcda6ff7b0fd981bf61f/profile/all/mebel_i_interer?src=sharing&sellerId=0e1d7c523f57dcda6ff7b0fd981bf61f";
   var TG_HREF = SITE.telegram || "https://t.me/+" + SITE.whatsapp;
 
   function copy(text) {
@@ -337,7 +337,6 @@
   function ctaHtml(p, wide) {
     return '<a class="btn btn--wa" href="' + esc(waHref(message(p))) + '" target="_blank" rel="noopener" data-wa-item="' + p.id + '">' + icon("wa") + "<span>Узнать цену" + (wide ? '<span class="cta-more"> в WhatsApp</span>' : "") + "</span></a>" +
       (wide ? cartBtnHtml(p, true) : "") +
-      '<a class="btn btn--tg btn--square" href="' + esc(MAX_HREF) + '" target="_blank" rel="noopener" data-max-item="' + p.id + '" aria-label="Открыть профиль Авито">' + icon("avito") + "</a>" +
       '<a class="btn btn--line btn--square" href="' + SITE.phoneHref + '" aria-label="Позвонить">' + icon("phone") + "</a>";
   }
 
@@ -836,7 +835,6 @@
       b.setAttribute("aria-pressed", on);
     });
     $$('[data-wa-item="' + id + '"]').forEach(function (a) { a.href = waHref(message(p)); });
-    $$('[data-max-item="' + id + '"]').forEach(function (a) { a.href = MAX_HREF; });
     if (S.cart.indexOf(p) >= 0) renderCart();  // выбранный размер/цвет попадёт и в заявку из корзины
     // colorPhotos — номер фото для каждого цвета (0 — фото в этом цвете нет, листать не нужно)
     var ph = kind === "color" && p.colorPhotos && !fromSwipe ? p.colorPhotos[p.colors.indexOf(value)] : 0;
@@ -891,7 +889,6 @@
         '<button class="cchip-x" type="button" data-cart-remove="' + k + '" aria-label="Убрать «' + esc(p.name) + '» из корзины">' + icon("x") + "</button></div>";
     }).join("");
     $("#cartWa").href = waHref(cartMessage());
-    $("#cartMax").href = MAX_HREF;
     document.documentElement.style.setProperty("--cart-h", bar.offsetHeight + "px");
   }
 
@@ -932,10 +929,8 @@
       return;
     }
     if (t.id === "cartWa") { t.href = waHref(cartMessage()); return; }
-    if (t.id === "cartMax") { t.href = MAX_HREF; return; }
 
     if (d.waItem) { t.href = waHref(message(S.byId[+d.waItem])); return; }
-    if (d.maxItem) { t.href = MAX_HREF; return; }
     if (d.share) {
       var sp = S.byId[+d.share];
       var url = isHttp ? shareUrl(sp) : location.href;
@@ -1011,7 +1006,7 @@
         "<span><b>WhatsApp</b><small>" + esc(SITE.phone) + '</small></span></a>' +
       '<a class="contact-row" href="' + SITE.phoneHref + '"><span class="ci ci--call">' + icon("phone") + "</span>" +
         "<span><b>Позвонить</b><small>" + esc(SITE.phone) + "</small></span></a>" +
-      (SITE.socials || []).map(function (s) {
+      (SITE.socials || []).filter(function(s){return s.title !== "Авито";}).map(function (s) {
         var inner = '<span class="ci ci--link">' + icon(s.title === "Авито" ? "avito" : (s.url ? "link" : "info")) + "</span><span><b>" + esc(s.title) + "</b>" +
           (s.text ? "<small>" + esc(s.text) + "</small>" : "") + "</span>";
         return s.url

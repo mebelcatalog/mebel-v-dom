@@ -22,7 +22,7 @@
  * И поле colorPhotos: [номер фото для каждого цвета] — кнопка цвета листает на это фото (0 — фото нет).
  */
 window.SITE = {
-  brand: "Мебель в дом",
+  brand: "Mebel v dom",
   // Основной адрес сайта, например "https://example.com/".
   // Пусто — берётся из личной ссылки админки или из адреса страницы.
   siteUrl: "https://mebelcatalog.github.io/mebel-v-dom/",
@@ -33,7 +33,7 @@ window.SITE = {
   telegram: "",
   maxUrl: "",
   // Дополнительные строки в окне «Связаться»: { title, text, url }. Пустой url — просто строка (адрес, режим работы)
-  socials: [{ title: "Авито", text: "Наш профиль и объявления", url: "https://www.avito.ru/user/0e1d7c523f57dcda6ff7b0fd981bf61f/profile?src=sharing" }],
+  socials: [{ title: "Авито", text: "Отзывы и профиль", url: "https://www.avito.ru/user/0e1d7c523f57dcda6ff7b0fd981bf61f/profile/all/mebel_i_interer?src=sharing&sellerId=0e1d7c523f57dcda6ff7b0fd981bf61f" }],
   // <<< КОНТАКТЫ
 
   categories: [

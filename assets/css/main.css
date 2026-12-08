@@ -822,3 +822,5 @@ html.has-cart .toast { bottom: calc(16px + var(--cart-h, 0px)); }
 .topbar-actions [data-max]{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
 .card-cta{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:720px){.home-hero{grid-template-columns:1fr;gap:22px;padding-top:12px}.brand img{width:64px;height:34px}.brand-name b{font-size:17px}.hero-content .home-title{font-size:36px}.detail .sheet-foot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.card-cta{grid-template-columns:minmax(0,1fr) 48px}.card-cta .btn--wa{grid-column:auto}@media(max-width:600px){.detail .sheet-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
